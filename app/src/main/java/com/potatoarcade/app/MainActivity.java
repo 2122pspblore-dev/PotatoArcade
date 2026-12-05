@@ -10,6 +10,7 @@ import android.webkit.JavascriptInterface;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.content.pm.PackageManager;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -18,6 +19,11 @@ public class MainActivity extends Activity {
     private WebView web;
 
     public class ArcadeBridge {
+        @JavascriptInterface
+        public boolean isAutomotive() {
+            return getPackageManager().hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE);
+        }
+
         @JavascriptInterface
         public void vibrate(String kind) {
             runOnUiThread(() -> {
@@ -46,8 +52,11 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        boolean automotive = getPackageManager().hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        if (!automotive) {
+            getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        }
         web = new WebView(this);
         web.setBackgroundColor(0xFF11111B);
         WebSettings s = web.getSettings();
@@ -59,6 +68,23 @@ public class MainActivity extends Activity {
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
+    }
+
+    @Override protected void onPause() {
+        if (web != null) {
+            web.evaluateJavascript("if(window.pauseForCar){window.pauseForCar();}", null);
+            web.onPause();
+            web.pauseTimers();
+        }
+        super.onPause();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (web != null) {
+            web.resumeTimers();
+            web.onResume();
+        }
     }
 
     @Override public void onBackPressed() {
