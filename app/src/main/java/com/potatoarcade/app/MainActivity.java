@@ -12,9 +12,23 @@ import android.os.Vibrator;
 import android.os.VibratorManager;
 import android.os.Build;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.content.Intent;
+import android.net.Uri;
 
 public class MainActivity extends Activity {
     public class ArcadeBridge {
+        @JavascriptInterface public void openExternal(String url) {
+            try {
+                Uri uri = Uri.parse(url);
+                String host = uri.getHost();
+                if (!"https".equalsIgnoreCase(uri.getScheme()) || host == null) return;
+                if (!host.equalsIgnoreCase("dog1e.vercel.app") && !host.equalsIgnoreCase("doge-ai.2122pspblore.workers.dev")) return;
+                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                startActivity(intent);
+            } catch (Exception ignored) {}
+        }
         @JavascriptInterface public void vibrate(int milliseconds) {
             try {
                 if (Build.VERSION.SDK_INT >= 31) {
@@ -47,6 +61,8 @@ public class MainActivity extends Activity {
     @Override public void onBackPressed() {
         if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
     }
+    @Override protected void onPause() { if (web != null) web.onPause(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
     @Override protected void onDestroy() {
         if (web != null) web.destroy();
         super.onDestroy();
