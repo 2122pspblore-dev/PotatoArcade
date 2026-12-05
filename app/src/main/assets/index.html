@@ -35,5 +35,5 @@ function newRPS(){picks=[null,null];rpsScreen()}function rpsScreen(){let choices
 function pickRPS(i){let p=picks[0]===null?0:1;if(picks[p]!==null)return;picks[p]=i;buzz();rpsScreen()}
 function revealRPS(){if(picks.some(x=>x===null))return;let a=picks[0],b=picks[1],w=a===b?0:((a-b+3)%3===1?1:2),names=['Rock','Paper','Scissors'];$('rpsresult').textContent=names[a]+' vs '+names[b]+' · '+(w?'Player '+w+' wins!':'Draw!');finish(w)}
 function resetStats(){data={played:0,wins:0,streak:0};saveStats();buzz()}
-document.documentElement.style.setProperty('--accent',prefs.accent);if(prefs.light){prefs.light=false;toggleTheme()}saveStats();
+document.documentElement.style.setProperty('--accent',prefs.accent);if(prefs.light){document.documentElement.style.setProperty('--bg','#eee9df');document.documentElement.style.setProperty('--panel','#fffaf1');document.documentElement.style.setProperty('--tile','#e7dfd2');document.documentElement.style.setProperty('--text','#25202b');document.documentElement.style.setProperty('--muted','#716b77');document.documentElement.style.setProperty('--line','#d6cbbb')}saveStats();
 </script></body></html>
