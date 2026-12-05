@@ -1,6 +1,12 @@
 package com.potatoarcade.app;
+
 import android.app.Activity;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.os.VibratorManager;
+import android.webkit.JavascriptInterface;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -10,6 +16,34 @@ import android.webkit.WebView;
 
 public class MainActivity extends Activity {
     private WebView web;
+
+    public class ArcadeBridge {
+        @JavascriptInterface
+        public void vibrate(String kind) {
+            runOnUiThread(() -> {
+                long[] pattern = "win".equals(kind)
+                    ? new long[]{0, 70, 55, 130}
+                    : "lose".equals(kind) ? new long[]{0, 180} : new long[]{0, 18};
+                try {
+                    Vibrator vibrator;
+                    if (Build.VERSION.SDK_INT >= 31) {
+                        VibratorManager manager = (VibratorManager) getSystemService(VIBRATOR_MANAGER_SERVICE);
+                        vibrator = manager.getDefaultVibrator();
+                    } else {
+                        vibrator = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+                    }
+                    if (vibrator != null && vibrator.hasVibrator()) {
+                        if (Build.VERSION.SDK_INT >= 26) {
+                            vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1));
+                        } else {
+                            vibrator.vibrate(pattern, -1);
+                        }
+                    }
+                } catch (Exception ignored) { }
+            });
+        }
+    }
+
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -20,14 +54,17 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(true);
+        web.addJavascriptInterface(new ArcadeBridge(), "PotatoArcade");
         web.setWebChromeClient(new WebChromeClient());
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
     }
+
     @Override public void onBackPressed() {
         if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
     }
+
     @Override protected void onDestroy() {
         if (web != null) web.destroy();
         super.onDestroy();
