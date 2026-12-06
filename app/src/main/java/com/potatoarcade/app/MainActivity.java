@@ -1,12 +1,14 @@
 package com.potatoarcade.app;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.JsResult;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -64,7 +66,17 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(true);
         web.addJavascriptInterface(new ArcadeBridge(), "PotatoArcade");
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onJsConfirm(WebView view, String url, String message, JsResult result) {
+                new AlertDialog.Builder(MainActivity.this)
+                    .setMessage(message)
+                    .setPositiveButton("Leave game", (dialog, which) -> result.confirm())
+                    .setNegativeButton("Stay here", (dialog, which) -> result.cancel())
+                    .setOnCancelListener(dialog -> result.cancel())
+                    .show();
+                return true;
+            }
+        });
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
