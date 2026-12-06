@@ -179,7 +179,7 @@ document.addEventListener('keydown',e=>{if(!breakoutState||paused)return;if(e.ke
 
 
 let classicState=null,classicTimer=null;
-const classicNames={spaceinvaders:'Space Invaders',pacman:'Pac-Man',asteroids:'Asteroids',pinball:'Pinball',platformer:'Super Platformer',runner:'Endless Runner',skyjumper:'Sky Jumper',dungeon:'Dungeon Escape',airhockey:'Air Hockey',microracers:'Micro Racers',whackamole:'Whac-A-Mole',tankbattle:'Tank Battle',solitaire:'Solitaire',minesweeper:'Minesweeper',chess:'Chess',checkers:'Checkers',connect4:'Connect Four',match3:'Match-3',tetris:'Tetris',frogger:'Frogger',fishing:'Fishing Derby',basketball:'Basketball Hoops'};
+const classicNames={spaceinvaders:'Space Invaders',pacman:'Pac-Man',asteroids:'Asteroids',platformer:'Super Platformer',runner:'Endless Runner',skyjumper:'Sky Jumper',dungeon:'Dungeon Escape',airhockey:'Air Hockey',microracers:'Micro Racers',whackamole:'Whac-A-Mole',tankbattle:'Tank Battle',solitaire:'Solitaire',minesweeper:'Minesweeper',chess:'Chess',checkers:'Checkers',connect4:'Connect Four',match3:'Match-3',tetris:'Tetris',frogger:'Frogger',fishing:'Fishing Derby',basketball:'Basketball Hoops'};
 function retroShell(id,hint){$('area').innerHTML='<div class="retro-wrap"><div class="retro-head"><span>🥔 '+classicNames[id]+'</span><span id="retroScore">SCORE 0000</span></div><div id="retroBoard"></div><canvas id="retroCanvas" class="retro-canvas" width="720" height="480"></canvas><div id="retroStatus" class="retro-status">READY PLAYER ONE</div><div class="retro-controls" id="retroControls"></div><div class="retro-hint">'+hint+'</div></div>';let c=$('retroCanvas');c.addEventListener('pointerdown',retroPointer);c.addEventListener('pointermove',retroPointer);c.addEventListener('pointerup',retroPointer);c.addEventListener('contextmenu',e=>e.preventDefault());}
 function retroButton(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('retroControls').appendChild(b)}
 function retroScore(){if(classicState&&$('retroScore'))$('retroScore').textContent=classicState.id==='platformer'?'TIME '+(classicState.elapsed||0).toFixed(1)+' seconds':'SCORE '+String(Math.floor(classicState.score||0)).padStart(4,'0')}
@@ -203,7 +203,6 @@ function newClassic(id){
  if(id==='dungeon'){retroButton('▲',()=>classicMove(0,-1));retroButton('◀',()=>classicMove(-1,0));retroButton('▼',()=>classicMove(0,1));retroButton('▶',()=>classicMove(1,0))}
  if(id==='tetris'){initTetris();retroButton('◀',()=>tetrisKey('ArrowLeft'));retroButton('↻',()=>tetrisKey('ArrowUp'));retroButton('▶',()=>tetrisKey('ArrowRight'));retroButton('▼',()=>tetrisKey('ArrowDown'));retroButton('DROP',()=>tetrisKey(' '))}
  if(id==='whackamole'){classicState.mole=0;retroDraw()}
- if(id==='pinball')classicState.ball=null;
  if(id==='basketball')classicState.power=0;
  classicState.last=0;if(id!=='tankbattle')arcadeRaf=requestAnimationFrame(classicFrame);
 }
