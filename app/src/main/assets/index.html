@@ -188,7 +188,7 @@ function newClassic(id){
  $('title').textContent=classicNames[id];$('desc').textContent='RETRO ARCADE · OFFLINE';retroShell(id,hints[id]||'Use touch or keyboard controls.');
  let c=$('retroCanvas'),g=c.getContext('2d');g.imageSmoothingEnabled=false;
  if(['chess','checkers','connect4','minesweeper','match3','solitaire'].includes(id)){$('retroCanvas').style.display='none';setupClassicBoard(id);return}
- if(id==='whackamole'){retroButton('START',()=>{classicState.t=30;classicState.score=0;classicState.mole=-1;classicTimer=setInterval(()=>{if(--classicState.t<=0){clearInterval(classicTimer);retroStatus('TIME UP! SCORE '+classicState.score);finish(1)}else{classicState.mole=Math.floor(Math.random()*9);retroStatus('TIME '+classicState.t);retroScore();retroDraw()}},1000)})}
+ if(id==='whackamole'){retroButton('START',()=>{classicState.timeLeft=30;classicState.score=0;classicState.mole=-1;classicTimer=setInterval(()=>{if(--classicState.timeLeft<=0){clearInterval(classicTimer);retroStatus('TIME UP! SCORE '+classicState.score);finish(1)}else{classicState.mole=Math.floor(Math.random()*9);retroStatus('TIME '+classicState.timeLeft);retroScore();retroDraw()}},1000)})}
  if(id==='pinball')retroButton('LAUNCH',()=>{classicState.ball={x:360,y:390,vx:3,vy:-9};retroStatus('KEEP IT ALIVE!')});
  if(id==='fishing'){retroButton('CAST',()=>{classicState.cast=true;classicState.biteAt=Date.now()+1500+Math.random()*2500;retroStatus('WAIT FOR A BITE…')});retroButton('REEL',()=>{if(classicState.cast&&Date.now()>=classicState.biteAt){classicState.score+=100;classicState.cast=false;retroStatus('NICE CATCH! +100')}else retroStatus('TOO EARLY!');retroScore()})}
  if(id==='basketball')retroButton('SHOOT',()=>{let p=classicState.power||0,pts=p>0.82?3:p>0.62?2:0;classicState.score+=pts*10;retroStatus(pts?'SWISH! +'+pts:'MISSED!');retroScore()});
@@ -262,7 +262,7 @@ function classicFrame(ts){let s=classicState;if(!s||s.over||paused)return;let id
  if(id==='tetris'){if(++s.drop>28){s.drop=0;if(tetrisCanPlace(s.piece,s.px,s.py+1))s.py++;else tetrisLock()}}
  if(id==='basketball'){s.power=(Math.sin(s.t/12)+1)/2}
  if(id==='fishing'&&s.cast&&Date.now()>s.biteAt&&!s.biteShown){s.biteShown=true;retroStatus('BITE! HIT REEL!')}
- if(id==='whackamole'&&s.t%60===0)s.mole=Math.random()*9|0;
+ 
  retroDraw();retroScore();arcadeRaf=requestAnimationFrame(classicFrame)}
 function startClassicDispatch(m){newClassic(m)}
 
