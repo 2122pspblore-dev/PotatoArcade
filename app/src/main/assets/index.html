@@ -199,7 +199,7 @@ function newClassic(id){
  if(id==='airhockey')classicState.ball={x:360,y:240,vx:4,vy:3};
  if(id==='microracers'||id==='tankbattle')classicState.objects=Array.from({length:7},()=>({x:Math.random()*650+35,y:-Math.random()*900,r:18}));
  if(id==='tetris'){initTetris();retroButton('◀',()=>tetrisKey('ArrowLeft'));retroButton('↻',()=>tetrisKey('ArrowUp'));retroButton('▶',()=>tetrisKey('ArrowRight'));retroButton('▼',()=>tetrisKey('ArrowDown'));retroButton('DROP',()=>tetrisKey(' '))}
- if(id==='whackamole'){classicState.mole=0;drawClassic()}
+ if(id==='whackamole'){classicState.mole=0;retroDraw()}
  if(id==='pinball')classicState.ball=null;
  if(id==='basketball')classicState.power=0;
  classicState.last=0;arcadeRaf=requestAnimationFrame(classicFrame);
