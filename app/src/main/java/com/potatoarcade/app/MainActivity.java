@@ -13,6 +13,8 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.content.pm.PackageManager;
+import android.content.Intent;
+import android.net.Uri;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -24,6 +26,18 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean isAutomotive() {
             return getPackageManager().hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE);
+        }
+
+        @JavascriptInterface
+        public void openExternal(String rawUrl) {
+            try {
+                Uri uri = Uri.parse(rawUrl);
+                String host = uri.getHost();
+                if (host == null || !(host.equals("doge-ai.2122pspblore.workers.dev") || host.equals("dog1e.vercel.app"))) return;
+                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                intent.addCategory(Intent.CATEGORY_BROWSABLE);
+                startActivity(intent);
+            } catch (Exception ignored) { }
         }
 
         @JavascriptInterface
