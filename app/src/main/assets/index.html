@@ -107,6 +107,20 @@ body{background:radial-gradient(ellipse at 12% 0%,#34244e 0,transparent 38%),rad
 .promo-card.os .promo-cta{color:#9df5e2}
 @media(max-width:520px){.wrap{padding:14px 13px 38px}.top{gap:10px}.logo{width:51px;height:51px;border-radius:17px}.brand h1{font-size:23px}.brand small{font-size:8px;letter-spacing:1.2px}.hero{min-height:180px;padding:24px 20px;border-radius:23px}.hero h2{max-width:78%;font-size:25px}.hero p{max-width:77%;font-size:12px}.hero:after{right:-6px;bottom:-20px;font-size:105px}.stats{gap:7px}.stat{padding:12px 9px}.stat b{font-size:21px}.stat span{font-size:8px;letter-spacing:.5px}.games{gap:10px}.game{min-height:153px;padding:13px;border-radius:18px}.game .emoji{width:42px;height:42px;font-size:25px}.game h4{font-size:14px}.game p{font-size:10px}.promo-grid{gap:9px}.promo-card{min-height:190px;padding:13px;border-radius:18px}.promo-card h4{font-size:16px}.promo-card p{font-size:10px}.promo-icon{width:37px;height:37px;font-size:21px}.promo-pill{font-size:8px;padding:5px 7px}}
 @media(min-width:760px){.promo-card{min-height:190px;padding:22px}.promo-card h4{font-size:22px}.promo-card p{font-size:13px}.game{min-height:175px}}
+
+/* Subtle animated RGB perimeter lighting */
+body::after{
+ content:"";position:fixed;inset:0;z-index:999999;pointer-events:none;
+ border:2px solid #ff526b;box-shadow:inset 0 0 9px 1px currentColor,0 0 7px currentColor;
+ color:#ff526b;opacity:.62;
+ animation:potatoRgbCycle 12s linear infinite;
+}
+@keyframes potatoRgbCycle{
+ 0%{filter:hue-rotate(0deg);opacity:.54}
+ 50%{filter:hue-rotate(180deg);opacity:.72}
+ 100%{filter:hue-rotate(360deg);opacity:.54}
+}
+@media(prefers-reduced-motion:reduce){body::after{animation:none;filter:none;opacity:.5}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="logo">🥔</div><div class="brand"><h1>Potato Arcade</h1><small>LOCAL MULTIPLAYER · ONE SCREEN</small></div><button class="settings" onclick="settings()">⚙️</button><button class="settings" onclick="arcadeFullscreen()" aria-label="Fullscreen">⛶</button></header>
 <section id="home" class="screen active"><div class="hero"><h2>Two players. One screen. Maximum chaos.</h2><p>Head-to-head mini games, made for sharing one phone. No Wi-Fi. No accounts. Just play.</p></div>
